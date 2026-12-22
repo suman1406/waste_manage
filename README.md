@@ -1,67 +1,52 @@
-# Waste Management App 🌐
+# Waste Management App
 
-An application developed to streamline waste management processes for restaurants and contributors. This Flutter-based app offers an intuitive interface for restaurant owners to input waste data and for administrators to view waste reports. Utilizes Firebase for real-time data storage and authentication.
+A Flutter prototype for contributors such as restaurant operators to record waste information and for administrative users to review contributor reports.
 
-## Key Features 📋
-- Restaurant owners can log in, input waste data, and manage their waste records.
-- Administrators can access reports showcasing waste information from various restaurants.
-- Firebase integration ensures secure authentication and real-time data synchronization.
+## Application flow
 
-## Technology Stack 🔨
-Flutter, Firebase Authentication, Cloud Firestore, Firebase Storage
+- Firebase authentication state is observed at launch.
+- Contributor and admin screens are separated; the app checks stored role information before choosing a dashboard.
+- Contributor input is stored against contributor records in Cloud Firestore.
+- The admin dashboard reads contributor records and opens a report view.
 
-## Highlights 🚀
-- Interactive user interfaces designed for both restaurant owners and administrators.
-- Seamless authentication and data management powered by Firebase.
-- Real-time updates for waste data, ensuring accuracy and reliability.
+## Stack
 
-## Contributions Welcome 📢
-We welcome contributions from developers, designers, and waste management enthusiasts. Whether you're interested in improving UI/UX, enhancing functionality, or optimizing code, your expertise is valued!
+Flutter/Dart, Firebase Authentication, Cloud Firestore, Firebase Storage/Database dependencies and flutter_dotenv. The manifest targets Dart >=2.19.6 and <3.0.0.
 
-## Contact 📧
-Feel free to reach out to our team at psuman1406@gmail.com for any inquiries or collaboration opportunities.
+## Code map
 
-## How to Clone and Run 🛠️
-To clone and run this project, follow these steps:
+- `lib/main.dart`: initialization, authentication listener and role routing.
+- `lib/admin/`: admin login/dashboard/report interfaces.
+- `lib/contributor/`: contributor login/dashboard and data entry.
+- `lib/functions/`: Firebase/authentication helpers.
+- `lib/model/`: contributor model.
+- `lib/firebase_options.dart`: Firebase configuration.
 
-1. Open your terminal.
-2. Change the current working directory to the location where you want to clone the project.
-3. Run the following command to clone the repository:
-   ```sh
-   git clone https://github.com/suman1406/waste_manage.git
+## Development setup
 
-4. Navigate to the project directory:
-   ```sh
-   cd waste_manage
-   ```
+Configure an isolated Firebase development project and its platform files using your own configuration, enable the authentication and database services used by the app, and restrict database rules to test users. The source calls `dotenv.load()`; supply a local development .env where needed and configure its asset declaration. Configuration references in the options module include `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID` and `FIREBASE_PROJECT_ID`, with platform-specific domain, storage, measurement and client identifiers.
 
-5. Install the required dependencies using Flutter:
-   ```sh
-   flutter pub get
-   ```
+```bash
+flutter pub get
+flutter run
+```
 
-6. Connect your app to Firebase:
-   - Follow the [Firebase setup guide](https://firebase.flutter.dev/docs/overview) to integrate your app with Firebase Authentication, Cloud Firestore, and Firebase Storage.
+Use an emulator or a connected device. `flutter analyze` and `flutter test` are the standard checks; the repository includes an initial widget test. Runtime setup and backend rules were not verified.
 
-7. Launch the app:
-   - Connect a device or use an emulator.
-   - Run the app using the following command:
-     ```sh
-     flutter run
-     ```
+## Limitations
 
-8. Explore and contribute:
-   - Open the project in your favorite code editor.
-   - Explore the codebase, make changes, and contribute to the project!
-   - If you'd like to submit changes, create a pull request with your improvements.
+Educational prototype. Confirm Firebase initialization, role enforcement in security rules, validation and test coverage before any production deployment. Never use real contributor data during local development.
 
-9. Enjoy and make a positive impact on waste management processes!
+## License
 
-Feel free to modify and expand the instructions based on your project's specific setup and requirements. Additionally, consider including troubleshooting tips, known issues, or other helpful information for users who might be exploring your repository for the first time.
+[MIT](LICENSE).
+
+## Existing screenshots
 
 ![Screenshot_2023-08-29-08-47-27-85_a6324da239bd92f8d028252fc7e14cb8](https://github.com/suman1406/waste_manage/assets/119001618/3d4b389f-94af-450a-b284-32e8a73e1fd3)
+
 ![Screenshot_2023-08-29-08-48-04-76_a6324da239bd92f8d028252fc7e14cb8](https://github.com/suman1406/waste_manage/assets/119001618/eadc0250-0ea2-4b1d-be7c-2eddfbb8a84f)
+
 ![Screenshot_2023-08-29-08-48-38-68_a6324da239bd92f8d028252fc7e14cb8 (1)](https://github.com/suman1406/waste_manage/assets/119001618/c7e007d4-0367-470a-9998-1949dfcf4557)
+
 ![Screenshot_2023-08-29-08-48-47-85_a6324da239bd92f8d028252fc7e14cb8 (1)](https://github.com/suman1406/waste_manage/assets/119001618/d3677192-0c22-4d2c-9f59-f8324433c820)
-
-
